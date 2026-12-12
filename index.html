@@ -536,6 +536,14 @@
     .loja-desc { font-size: 16px; line-height: 1.5; opacity: .75; margin: 8px 0 20px; }
     .loja-soon { background: transparent; color: var(--acid); border-color: var(--acid); opacity: .7; cursor: not-allowed; }
     .loja-grid { row-gap: 40px; }
+    .loja-num { display:block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .25em; color: var(--acid); opacity: .7; margin-bottom: 10px; }
+    .loja-tape {
+      position: absolute; top: 14%; right: -6px; z-index: 2;
+      background: var(--red); color: var(--white);
+      padding: 10px 18px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      letter-spacing: .25em; text-transform: uppercase; transform: rotate(8deg);
+      box-shadow: 4px 4px 0 var(--black);
+    }
 
     /* catarse form */
     .catarse-section {
@@ -684,6 +692,7 @@
       .order-hero, .catarse-section { padding: 60px 20px; }
       .loja-teaser-grid, .porao-grid { grid-template-columns: 1fr !important; }
       .loja-teaser { padding: 48px 20px; }
+      .loja-tape { right: 4px; top: 10%; font-size: 11px; padding: 8px 14px; }
       .sobre-grid, .order-grid, .catarse-grid, .playlist-intro, .bands-intro, .footer-grid { grid-template-columns: 1fr; }
       .sobre-grid, .order-grid, .playlist-intro, .bands-intro { gap: 40px; }
       .extras-grid { grid-template-columns: 1fr 1fr; }
@@ -1081,7 +1090,7 @@
       <div>
         <div class="eyebrow" style="color:var(--black);opacity:.7">Novidade · em breve</div>
         <h2 class="loja-teaser-t">Loja oficial<br>chegando.</h2>
-        <p>Logo mais a gente abre a loja com o livro e os brindes da campanha pra comprar: adesivos, palheta, pôster, livreto das bandas e marca-página. Quem perdeu o Catarse vai ter mais uma chance.</p>
+        <p>Perdeu o Catarse? Relaxa, ainda dá tempo. Logo mais a loja abre com o livro e os mesmos brindes da campanha: adesivos, palheta, pôster, livreto das bandas e marca-página.</p>
       </div>
       <div class="loja-teaser-ctas">
         <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Ver o que vai ter</a>
@@ -2067,15 +2076,16 @@
       <div class="order-grid">
         <div>
           <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:20px">Loja oficial · em breve</div>
-          <h2 class="order-title">Em<br>bre<br>ve.</h2>
-          <p class="order-desc">Logo mais a gente abre a loja oficial com o livro e os brindes da campanha pra comprar. Quem perdeu o Catarse vai ter mais uma chance de garantir o seu.</p>
-          <p class="order-desc" style="margin-top:16px">A data de abertura sai primeiro no @hcemocional.</p>
+          <h2 class="order-title">A loja<br>abre em<br>breve.</h2>
+          <p class="order-desc">Perdeu o Catarse? Essa é a sua segunda chance. Logo mais a loja oficial abre com o livro e os mesmos brindes da campanha.</p>
+          <p class="order-desc" style="margin-top:16px">A data sai primeiro no @hcemocional. Ativa o sininho.</p>
           <div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap">
             <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black);font-size:13px;padding:16px 28px" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">★ Avise-me no @hcemocional</a>
             <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black);font-size:13px;padding:16px 28px" href="/rastreio">Já apoiei: rastrear meu livro</a>
           </div>
         </div>
         <div class="order-book-img">
+          <span class="loja-tape" aria-hidden="true">★ Em breve</span>
           <picture>
             <source srcset="/livro.webp" type="image/webp" />
             <img src="/livro.png" alt="Capa do livro A História do Hardcore Emocional" width="800" height="1093" loading="lazy" decoding="async" style="max-width:100%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.4))" />
@@ -2092,31 +2102,37 @@
       <p style="font-size:15px;opacity:.6;max-width:620px;margin-bottom:40px;font-family:var(--font-mono);letter-spacing:.02em">Os mesmos brindes das recompensas do Catarse. Preços e estoque saem quando a loja abrir.</p>
       <div class="catarse-grid loja-grid">
         <div class="product-card featured">
+          <span class="loja-num">#01</span>
           <h3>O livro</h3>
           <p class="loja-desc">A História do Hardcore Emocional. 296 páginas, 16×23 cm, miolo P&amp;B, 13 capítulos com arte em colagem punk zine.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
+          <span class="loja-num">#02</span>
           <h3>Adesivos exclusivos</h3>
-          <p class="loja-desc">Cartela com a arte da campanha.</p>
+          <p class="loja-desc">Cartela com a arte da campanha, pra colar no case da guitarra, no caderno ou na mochila.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
+          <span class="loja-num">#03</span>
           <h3>Palheta personalizada</h3>
           <p class="loja-desc">Pra tocar aquele riff de 2005 que você nunca esqueceu.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
+          <span class="loja-num">#04</span>
           <h3>Pôster exclusivo</h3>
           <p class="loja-desc">Arte da campanha pra colar na parede do quarto, como manda a tradição.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
+          <span class="loja-num">#05</span>
           <h3>Livreto das bandas</h3>
-          <p class="loja-desc">Livreto impresso com as bandas presentes no livro.</p>
+          <p class="loja-desc">As bandas que aparecem no livro reunidas num livreto impresso, pra guardar junto da coleção de CDs.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
+          <span class="loja-num">#06</span>
           <h3>Marca-página</h3>
           <p class="loja-desc">Pra não perder onde parou entre Washington e o Hangar 110.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
@@ -2125,7 +2141,7 @@
 
       <div style="margin-top:60px;background:var(--acid);color:var(--black);padding:40px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center">
         <div>
-          <h3 style="font-family:var(--font-head);font-size:40px;line-height:.9;text-transform:uppercase;margin-bottom:12px">Quer saber primeiro?</h3>
+          <h3 style="font-family:var(--font-head);font-size:40px;line-height:.9;text-transform:uppercase;margin-bottom:12px">Quer saber antes de todo mundo?</h3>
           <p style="font-size:17px;line-height:1.5">A abertura da loja, os preços e as dúvidas sobre apoio, envio ou parcerias: é tudo pelo Instagram.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;min-width:200px">
