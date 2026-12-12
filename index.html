@@ -79,26 +79,6 @@
 
     /* ========== RECONHECIMENTO ==========
        A página contava a história do movimento sem nunca apontar pro leitor. */
-    .recog { background: var(--mid); padding: 72px 32px; }
-    .recog-inner { max-width: 880px; margin: 0 auto; }
-    .recog h2 {
-      font-family: var(--font-head);
-      font-size: clamp(32px, 5vw, 58px);
-      line-height: .96; text-transform: uppercase;
-      color: var(--paper); margin-bottom: 26px;
-    }
-    .recog ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 2px; }
-    .recog li {
-      background: var(--black); padding: 16px 20px;
-      font-size: 18px; line-height: 1.45; color: rgba(245,240,232,.88);
-      border-left: 3px solid var(--acid);
-    }
-    .recog li b { color: var(--acid); font-weight: 600; }
-    .recog-punch {
-      font-family: var(--font-head); font-size: clamp(26px, 3.6vw, 44px);
-      line-height: 1.02; text-transform: uppercase; color: var(--acid);
-      margin-bottom: 22px;
-    }
 
     /* Construção de valor colada no preço. */
     .value-line {
@@ -547,6 +527,16 @@
       filter: drop-shadow(0 18px 40px rgba(0,0,0,.4));
     }
 
+    /* loja em breve */
+    .loja-teaser { background: var(--acid); color: var(--black); padding: 56px 32px; }
+    .loja-teaser-grid { display: grid; grid-template-columns: 1.4fr auto; gap: 40px; align-items: center; }
+    .loja-teaser-t { font-family: var(--font-head); font-size: clamp(44px, 6vw, 84px); line-height: .9; text-transform: uppercase; margin: 10px 0 16px; }
+    .loja-teaser p { font-size: 18px; line-height: 1.5; max-width: 620px; }
+    .loja-teaser-ctas { display: flex; flex-direction: column; gap: 12px; }
+    .loja-desc { font-size: 16px; line-height: 1.5; opacity: .75; margin: 8px 0 20px; }
+    .loja-soon { background: transparent; color: var(--acid); border-color: var(--acid); opacity: .7; cursor: not-allowed; }
+    .loja-grid { row-gap: 40px; }
+
     /* catarse form */
     .catarse-section {
       background: var(--black); padding: 64px 48px;
@@ -692,6 +682,8 @@
     @media (max-width: 900px) {
       .section { padding: 60px 20px; }
       .order-hero, .catarse-section { padding: 60px 20px; }
+      .loja-teaser-grid, .porao-grid { grid-template-columns: 1fr !important; }
+      .loja-teaser { padding: 48px 20px; }
       .sobre-grid, .order-grid, .catarse-grid, .playlist-intro, .bands-intro, .footer-grid { grid-template-columns: 1fr; }
       .sobre-grid, .order-grid, .playlist-intro, .bands-intro { gap: 40px; }
       .extras-grid { grid-template-columns: 1fr 1fr; }
@@ -1003,7 +995,7 @@
     <a href="#" onclick="showPage('bandas')" id="nav-bandas">Bandas × Eras</a>
     <a href="#" onclick="showPage('playlist')" id="nav-playlist">Playlist</a>
     <a href="#" onclick="showPage('agradecimentos')" id="nav-agradecimentos">Agradecimentos</a>
-    <a href="#" onclick="showPage('obrigado')" id="nav-obrigado" class="cta-nav">Obrigado</a>
+    <a href="#" onclick="showPage('loja')" id="nav-loja" class="cta-nav">Loja · em breve</a>
   </div>
 </nav>
 
@@ -1022,7 +1014,7 @@
         <li><b>13</b> capítulos</li>
       </ul>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#" onclick="showPage('obrigado')">★ Leia o agradecimento</a>
+        <a class="btn btn-primary" href="#" onclick="showPage('loja')">★ Loja · em breve</a>
         <a class="btn btn-outline" href="#capitulo-1">Ler o 1º capítulo</a>
       </div>
       <p class="hero-reassure">
@@ -1083,90 +1075,27 @@
     </div>
   </section>
 
-  <!-- O QUE ACONTECE AGORA -->
-  <div class="catarse-section" id="proximos-passos">
-    <div class="container">
-      <div class="eyebrow" style="color:var(--acid)">Pra quem apoiou</div>
-      <h2 style="font-family:var(--font-head);font-size:clamp(34px,4.4vw,60px);text-transform:uppercase;margin-bottom:10px">E agora?</h2>
-      <p style="font-size:15px;opacity:.6;max-width:620px;margin-bottom:32px;font-family:var(--font-mono);letter-spacing:.02em">O caminho do seu exemplar até a sua casa. As atualizações chegam pelo e-mail cadastrado no Catarse e pelo @hcemocional.</p>
-      <div class="catarse-grid">
-
-        <div class="product-card">
-          <div class="product-badge">01</div>
-          <h3>Gráfica</h3>
-          <p style="font-size:15px;opacity:.7;line-height:1.5">O livro vai pra impressão: 296 páginas, 16×23 cm, miolo P&amp;B com a arte colagem punk zine.</p>
-        </div>
-
-        <div class="product-card">
-          <div class="product-badge">02</div>
-          <h3>Numeração à mão</h3>
-          <p style="font-size:15px;opacity:.7;line-height:1.5">Cada exemplar da 1ª edição é numerado à mão e separado junto com as recompensas de cada apoio.</p>
-        </div>
-
-        <div class="product-card">
-          <div class="product-badge">03</div>
-          <h3>Envio</h3>
-          <p style="font-size:15px;opacity:.7;line-height:1.5">Frete grátis como combinado. O código de rastreio chega por e-mail assim que o pacote sair.</p>
-        </div>
-
+  <!-- LOJA EM BREVE -->
+  <section class="loja-teaser" aria-label="Loja em breve">
+    <div class="container loja-teaser-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--black);opacity:.7">Novidade · em breve</div>
+        <h2 class="loja-teaser-t">Loja oficial<br>chegando.</h2>
+        <p>Logo mais a gente abre a loja com o livro e os brindes da campanha pra comprar: adesivos, palheta, pôster, livreto das bandas e marca-página. Quem perdeu o Catarse vai ter mais uma chance.</p>
       </div>
-      <p style="margin-top:26px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;opacity:.65">
-        Dúvida sobre o seu apoio ou mudou de endereço? Chama no <a href="https://instagram.com/hcemocional" target="_blank" rel="noopener" style="color:var(--acid);text-decoration:underline">@hcemocional</a>.
-      </p>
-    </div>
-  </div>
-
-  <!-- RECONHECIMENTO — "isso é pra você que…" -->
-  <section class="recog">
-    <div class="recog-inner">
-      <div class="eyebrow" style="color:var(--acid)">Pra quem apoiou</div>
-      <h2>Você se<br>reconheceu.</h2>
-      <ul>
-        <li>Se você guardou <b>ingresso do Hangar 110</b> numa caixa de sapato.</li>
-        <li>Se sabe de cor a letra de <b>Um Minuto Para o Fim do Mundo</b>.</li>
-        <li>Se aquelas letras falavam de ansiedade, de casa desandando e de não saber o que ia ser de você — <b>quando ninguém mais falava disso</b>.</li>
-        <li>Se você descobriu <b>Fugazi</b> depois do NX Zero e levou um susto.</li>
-        <li>Se cantou junto com gente que nunca tinha visto e entendeu que <b>aquilo nunca foi só seu</b>.</li>
-      </ul>
-      <div class="recog-punch">Não era só uma fase.<br>Era uma cena inteira — e, graças a você, agora ela é livro.</div>
+      <div class="loja-teaser-ctas">
+        <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Ver o que vai ter</a>
+        <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Avise-me no @hcemocional</a>
+      </div>
     </div>
   </section>
+
 
   <!-- LAUNCH INFO -->
   <section class="section section-paper">
     <div class="container">
-      <div class="eyebrow">Financiado coletivamente</div>
-      <h2 class="section-title">O&nbsp;livro existe.</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:48px">
-        <div style="background:var(--black);color:var(--paper);padding:40px 32px">
-          <div style="font-family:var(--font-head);font-size:80px;color:var(--acid);line-height:1">296</div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-top:6px">Páginas — quase 300 de pura cena</div>
-          <p style="margin-top:16px;font-size:16px;line-height:1.5;opacity:.8">Pesquisa de 4 anos em três continentes.</p>
-        </div>
-        <div style="background:var(--black);color:var(--paper);padding:40px 32px">
-          <div style="font-family:var(--font-head);font-size:80px;color:var(--acid);line-height:1">13</div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-top:6px">Capítulos</div>
-          <p style="margin-top:16px;font-size:16px;line-height:1.5;opacity:.8">De Washington D.C. 1985 ao Brasil 2007. Uma cena inteira em ordem cronológica.</p>
-        </div>
-      </div>
 
-      <!-- ESPECIFICAÇÕES DO LIVRO -->
-      <div style="margin-top:48px;background:var(--black);color:var(--paper);padding:28px 32px;display:flex;flex-wrap:wrap;gap:28px 48px">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--acid)">Formato</div>
-          <div style="font-family:var(--font-head);font-size:26px;margin-top:2px">16 × 23 cm</div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--acid)">Miolo</div>
-          <div style="font-family:var(--font-head);font-size:26px;margin-top:2px">P&amp;B</div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--acid)">Arte dos capítulos</div>
-          <div style="font-family:var(--font-head);font-size:26px;margin-top:2px">Colagem punk zine</div>
-        </div>
-      </div>
-
-      <div style="margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+      <div class="porao-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
         <div>
           <h3 style="font-family:var(--font-head);font-size:52px;line-height:.9;text-transform:uppercase;color:var(--ink)">Do porão de Washington<br>ao Hangar 110.</h3>
           <p style="font-size:18px;line-height:1.5;margin-top:20px;color:var(--ink)">Em 1985, em Washington D.C., um pequeno grupo de garotos cansados da agressividade do hardcore decidiu cantar sobre o que sentia. Chamaram aquilo, meio a contragosto, de <em>emocore</em>.</p>
@@ -1311,7 +1240,7 @@
       <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-bottom:16px">De quem fez pra quem apoiou</div>
       <h2 style="font-family:var(--font-head);font-size:clamp(56px,9vw,128px);line-height:.88;text-transform:uppercase">Esse livro<br>é de vocês.</h2>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px">
-        <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('obrigado')">★ Leia o agradecimento</a>
+        <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Loja · em breve</a>
         <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Seguir no Instagram →</a>
       </div>
       <div style="margin-top:32px;font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;opacity:.6">Instagram: <a href="https://instagram.com/hcemocional" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@hcemocional</a></div>
@@ -1464,7 +1393,7 @@
     <h3>Tinha nome.<br>Tinha história.</h3>
     <p>De Rites of Spring em 1985 ao Hangar 110: um movimento com genealogia, discografia e consequência — reconstruído em quatro anos de pesquisa e impresso graças a quem apoiou.</p>
     <div class="closer-ctas">
-      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('obrigado')">★ Leia o agradecimento</a>
+      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Loja · em breve</a>
       <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Seguir no Instagram →</a>
     </div>
     <div class="closer-meta">Financiado coletivamente · obrigado a quem apoiou</div>
@@ -1498,7 +1427,7 @@
     <h3>A trilha é<br>só o começo.</h3>
     <p>Cada faixa dessa playlist tem um capítulo por trás. Dá o play enquanto o seu livro não chega.</p>
     <div class="closer-ctas">
-      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('obrigado')">★ Leia o agradecimento</a>
+      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Loja · em breve</a>
       <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Seguir no Instagram →</a>
     </div>
     <div class="closer-meta">Financiado coletivamente · obrigado a quem apoiou</div>
@@ -1924,7 +1853,7 @@
     <h3>Sua banda está<br>no livro.</h3>
     <p>Todas essas bandas — e a história que liga uma na outra — em 296 páginas, impressas por causa de quem apoiou.</p>
     <div class="closer-ctas">
-      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('obrigado')">★ Leia o agradecimento</a>
+      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Loja · em breve</a>
       <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Seguir no Instagram →</a>
     </div>
     <div class="closer-meta">Financiado coletivamente · obrigado a quem apoiou</div>
@@ -2124,28 +2053,26 @@
     <h3>Não era<br>só uma fase.</h3>
     <p>E agora tem livro pra provar — com o nome de vocês por trás dele.</p>
     <div class="closer-ctas">
-      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('obrigado')">★ Leia o agradecimento</a>
+      <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="#" onclick="showPage('loja')">★ Loja · em breve</a>
       <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Seguir no Instagram →</a>
     </div>
     <div class="closer-meta">Financiado coletivamente · obrigado a quem apoiou</div>
   </section>
 </div>
 
-<!-- ===================== OBRIGADO ===================== -->
-<div class="page" id="page-obrigado">
+<!-- ===================== LOJA (EM BREVE) ===================== -->
+<div class="page" id="page-loja">
   <div class="order-hero">
     <div class="container">
       <div class="order-grid">
         <div>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:20px">Campanha encerrada · 1ª edição numerada à mão</div>
-          <h2 class="order-title">Obri<br>ga<br>do.</h2>
-          <p class="order-desc">Esse livro passou quatro anos sendo pesquisado e só virou papel porque você colocou a mão no bolso por uma cena que muita gente chamou de fase. Cada apoio pagou uma página, uma numeração feita à mão, um adesivo colado com paciência variável.</p>
-          <p class="order-desc" style="margin-top:16px">Não era só uma fase. E agora tem livro pra provar — com o seu nome por trás dele.</p>
-          <div style="font-family:var(--font-head);font-size:28px;line-height:1.1;margin-top:28px">Tiago Simão &amp; Allan Stein</div>
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:20px">Loja oficial · em breve</div>
+          <h2 class="order-title">Em<br>bre<br>ve.</h2>
+          <p class="order-desc">Logo mais a gente abre a loja oficial com o livro e os brindes da campanha pra comprar. Quem perdeu o Catarse vai ter mais uma chance de garantir o seu.</p>
+          <p class="order-desc" style="margin-top:16px">A data de abertura sai primeiro no @hcemocional.</p>
           <div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap">
-            <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black);font-size:13px;padding:16px 28px" href="#" onclick="showPage('agradecimentos')">★ Ver os nomes dos apoiadores</a>
-            <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black);font-size:13px;padding:16px 28px" href="/rastreio">★ Rastrear meu livro</a>
-            <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black);font-size:13px;padding:16px 28px" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">★ Acompanhe no @hcemocional</a>
+            <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black);font-size:13px;padding:16px 28px" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">★ Avise-me no @hcemocional</a>
+            <a class="btn" style="background:transparent;color:var(--black);border-color:var(--black);font-size:13px;padding:16px 28px" href="/rastreio">Já apoiei: rastrear meu livro</a>
           </div>
         </div>
         <div class="order-book-img">
@@ -2160,47 +2087,46 @@
 
   <div class="catarse-section">
     <div class="container">
-      <div class="eyebrow" style="color:var(--acid)">O que você apoiou</div>
-      <h2 style="font-family:var(--font-head);font-size:clamp(40px,5vw,72px);text-transform:uppercase;margin-bottom:16px">Suas recompensas.</h2>
-      <p style="font-size:15px;opacity:.6;max-width:620px;margin-bottom:40px;font-family:var(--font-mono);letter-spacing:.02em">Pra conferir o que vem no seu pacote. Frete grátis pra todo o Brasil, como combinado.</p>
-      <div class="catarse-grid">
+      <div class="eyebrow" style="color:var(--acid)">O que vai ter na loja</div>
+      <h2 style="font-family:var(--font-head);font-size:clamp(40px,5vw,72px);text-transform:uppercase;margin-bottom:16px">Livro e brindes.</h2>
+      <p style="font-size:15px;opacity:.6;max-width:620px;margin-bottom:40px;font-family:var(--font-mono);letter-spacing:.02em">Os mesmos brindes das recompensas do Catarse. Preços e estoque saem quando a loja abrir.</p>
+      <div class="catarse-grid loja-grid">
+        <div class="product-card featured">
+          <h3>O livro</h3>
+          <p class="loja-desc">A História do Hardcore Emocional. 296 páginas, 16×23 cm, miolo P&amp;B, 13 capítulos com arte em colagem punk zine.</p>
+          <span class="btn loja-soon" aria-disabled="true">Em breve</span>
+        </div>
         <div class="product-card">
-          <h3>Emo é gente triste, né?</h3>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.5;margin:8px 0">Itens incluídos</div>
-          <ul>
-            <li>1× Exemplar do Livro — 1ª edição, exclusiva de campanha</li>
-            <li>1× Marca-página</li>
-          </ul>
+          <h3>Adesivos exclusivos</h3>
+          <p class="loja-desc">Cartela com a arte da campanha.</p>
+          <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
-        <div class="product-card featured">
-          <h3>Já ouviu Dashboard Confessional?</h3>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.5;margin:8px 0">Itens incluídos</div>
-          <ul>
-            <li>1× Exemplar do Livro — 1ª edição, exclusiva de campanha</li>
-            <li>1× Adesivos exclusivos — arte de campanha</li>
-            <li>1× Marca-página</li>
-          </ul>
+        <div class="product-card">
+          <h3>Palheta personalizada</h3>
+          <p class="loja-desc">Pra tocar aquele riff de 2005 que você nunca esqueceu.</p>
+          <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
-        <div class="product-card featured">
-          <h3>Sunny Day Real Estate é emo raiz</h3>
-          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.5;margin:8px 0">Itens incluídos</div>
-          <ul>
-            <li>1× Exemplar do Livro — 1ª edição, exclusiva de campanha</li>
-            <li>1× <strong>Seu nome nos agradecimentos do livro</strong></li>
-            <li>1× Palheta personalizada</li>
-            <li>1× Adesivos exclusivos</li>
-            <li>1× Pôster exclusivo</li>
-            <li>1× Livreto impresso: Bandas presentes no livro</li>
-            <li>1× Marca-página</li>
-            <li>1× Playlist secreta no Spotify</li>
-          </ul>
+        <div class="product-card">
+          <h3>Pôster exclusivo</h3>
+          <p class="loja-desc">Arte da campanha pra colar na parede do quarto, como manda a tradição.</p>
+          <span class="btn loja-soon" aria-disabled="true">Em breve</span>
+        </div>
+        <div class="product-card">
+          <h3>Livreto das bandas</h3>
+          <p class="loja-desc">Livreto impresso com as bandas presentes no livro.</p>
+          <span class="btn loja-soon" aria-disabled="true">Em breve</span>
+        </div>
+        <div class="product-card">
+          <h3>Marca-página</h3>
+          <p class="loja-desc">Pra não perder onde parou entre Washington e o Hangar 110.</p>
+          <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
       </div>
 
       <div style="margin-top:60px;background:var(--acid);color:var(--black);padding:40px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center">
         <div>
-          <h3 style="font-family:var(--font-head);font-size:40px;line-height:.9;text-transform:uppercase;margin-bottom:12px">Dúvidas? Fala com a gente.</h3>
-          <p style="font-size:17px;line-height:1.5">Pra perguntas sobre o seu apoio, envio, mudança de endereço ou parcerias, manda mensagem no Instagram.</p>
+          <h3 style="font-family:var(--font-head);font-size:40px;line-height:.9;text-transform:uppercase;margin-bottom:12px">Quer saber primeiro?</h3>
+          <p style="font-size:17px;line-height:1.5">A abertura da loja, os preços e as dúvidas sobre apoio, envio ou parcerias: é tudo pelo Instagram.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;min-width:200px">
           <a class="btn" style="background:var(--black);color:var(--acid);border-color:var(--black)" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">@hcemocional</a>
@@ -2224,7 +2150,7 @@
         <a href="#" onclick="showPage('bandas')">Bandas × Eras</a>
         <a href="#" onclick="showPage('playlist')">Playlist</a>
         <a href="#" onclick="showPage('agradecimentos')">Agradecimentos</a>
-        <a href="#" onclick="showPage('obrigado')">Obrigado</a>
+        <a href="#" onclick="showPage('loja')">Loja (em breve)</a>
         <a href="/rastreio">Rastrear pedido</a>
       </div>
     </div>
@@ -2311,11 +2237,11 @@ function showPage(id) {
 
 // Deep-linking por hash: /#playlist abre a aba Playlist (usado por /playlist-do-livro)
 (function () {
-  var valid = ['home', 'sobre', 'playlist', 'bandas', 'agradecimentos', 'obrigado'];
+  var valid = ['home', 'sobre', 'playlist', 'bandas', 'agradecimentos', 'loja'];
   function openFromHash() {
     var id = (location.hash || '').replace('#', '');
-    // Links antigos para a aba de compra (#livro) caem no agradecimento.
-    if (id === 'livro') id = 'obrigado';
+    // Links antigos (#livro, #obrigado) caem na loja em breve.
+    if (id === 'livro' || id === 'obrigado') id = 'loja';
     if (valid.indexOf(id) !== -1) showPage(id);
   }
   openFromHash();
