@@ -619,6 +619,16 @@
       .hc-dot.is-active i { animation: none; width: 100%; }
     }
 
+
+    /* banners em imagem (uma arte por banner) */
+    .hc-banner { display: block; min-height: 0 !important; grid-template-columns: none !important; }
+    .hc-banner img { width: 100%; height: auto; display: block; }
+    .hc-car .hc-ctrl { left: auto; right: 28px; bottom: 22px; background: rgba(11,11,11,.82); padding: 8px; }
+    .hc-car .hc-dot { background: rgba(228,225,207,.28) !important; }
+    .hc-car .hc-dot i { background: var(--acid) !important; }
+    .hc-car .hc-arrow { border-color: var(--acid) !important; }
+    @media (max-width: 820px) { .hc-car .hc-ctrl { position: static; justify-content: center; background: var(--black); padding: 10px; } .hc-car .hc-arrow { width: 32px; height: 32px; } .hc-car .hc-dot { width: 30px; } }
+
     /* ===== LOJA: imagem em cada item ===== */
     .loja-foto {
       position: relative; aspect-ratio: 4 / 3; margin: -28px -28px 22px; overflow: hidden;
@@ -1146,71 +1156,30 @@
 <div class="page active" id="page-home">
   <section class="hc-car" id="banners" aria-roledescription="carrossel" aria-label="Destaques" data-tema="loja">
     <div class="hc-track">
-
-      <!-- 1 · LOJA -->
-      <div class="hc-slide hc-loja is-active" data-tema="loja" role="group" aria-roledescription="banner" aria-label="1 de 3: Loja">
-        <div class="hc-txt">
-          <div class="hc-eyebrow">Novidade · loja oficial</div>
-          <h1 class="hero-h1">A loja abre<br><em>em breve.</em></h1>
-          <p class="hero-sub">O livro e os brindes da campanha: adesivos, palheta, pôster, livreto das bandas e marca-página. Perdeu o Catarse? Essa é a sua segunda chance.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-dark" href="#" onclick="return showPage('loja')">★ Ver o que vai ter</a>
-            <a class="btn btn-line" href="https://instagram.com/hcemocional" target="_blank" rel="noopener">Avise-me no @hcemocional</a>
-          </div>
-        </div>
-        <div class="hc-img">
-          <span class="fita" style="top:18%;left:14%;transform:rotate(-24deg)" aria-hidden="true"></span>
-          <span class="hc-carimbo" aria-hidden="true">★ Em breve</span>
-          <picture>
-            <source srcset="/img/catarse-livro-aberto.webp" type="image/webp" />
-            <img src="/img/catarse-livro-aberto.jpg" alt="O livro A História do Hardcore Emocional aberto, mostrando capa e contracapa" width="720" height="402" fetchpriority="high" decoding="async" />
-          </picture>
-        </div>
-      </div>
-
-      <!-- 2 · PLAYLIST -->
-      <div class="hc-slide hc-play" data-tema="play" role="group" aria-roledescription="banner" aria-label="2 de 3: Playlist" aria-hidden="true">
-        <div class="hc-txt">
-          <div class="hc-eyebrow">Trilha sonora do livro</div>
-          <h2 class="hero-h1">Leia<br><em>ouvindo.</em></h2>
-          <p class="hero-sub">As músicas que contam essa história, do porão de Washington ao Hangar 110, numa playlist só. Aperta o play e volta pro quarto de 2005.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#" onclick="return showPage('playlist')">★ Ouvir a playlist</a>
-            <a class="btn btn-outline" href="#" onclick="return showPage('bandas')">Bandas × Eras</a>
-          </div>
-          <span class="hc-nota mao">aumenta o volume!</span>
-        </div>
-        <div class="hc-img">
-          <picture>
-            <source srcset="/img/catarse-palco.webp" type="image/webp" />
-            <img src="/img/catarse-palco.jpg" alt="Vocalista cantando sobre o público num show lotado, em preto e branco" width="720" height="720" loading="lazy" decoding="async" />
-          </picture>
-        </div>
-      </div>
-
-      <!-- 3 · AGRADECIMENTO -->
-      <div class="hc-slide hc-obg" data-tema="obg" role="group" aria-roledescription="banner" aria-label="3 de 3: Agradecimento" aria-hidden="true">
-        <div class="hc-txt">
-          <div class="hc-eyebrow">★ Campanha 115% financiada</div>
-          <h2 class="hero-h1">Obrigado por fazer<br><em>isso existir.</em></h2>
-          <p class="hero-sub">A campanha terminou. A história completa da cena emo, do porão de Washington em 1985 ao Hangar 110, vai pro papel porque você apoiou.</p>
-          <ul class="hero-facts">
-            <li><b>296</b> páginas</li>
-            <li><b>13</b> capítulos</li>
-          </ul>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#" onclick="return showPage('agradecimentos')">★ Ver os agradecimentos</a>
-            <a class="btn btn-outline" href="#capitulo-1">Ler o 1º capítulo</a>
-          </div>
-          <p class="hero-reassure">Apoiou? Novidades de produção e envio chegam pelo seu e-mail do Catarse e pelo @hcemocional</p>
-        </div>
-        <div class="hc-img">
-          <picture>
-            <source srcset="/img/catarse-obrigado-115.webp" type="image/webp" />
-            <img src="/img/catarse-obrigado-115.jpg" alt="Arte da campanha: 115%, muito obrigado, essa história também é sua" width="546" height="720" loading="lazy" decoding="async" />
-          </picture>
-        </div>
-      </div>
+      <a class="hc-slide hc-banner is-active" data-tema="loja" href="#loja" onclick="return showPage('loja')" role="group" aria-roledescription="banner" aria-label="1 de 3: A loja abre em breve: livro, adesivos, palheta, pôster, livreto das bandas e marca-página. Ver o que vai ter">
+        <picture>
+          <source media="(max-width: 820px)" srcset="/img/banners/loja-m.webp" type="image/webp" />
+          <source media="(max-width: 820px)" srcset="/img/banners/loja-m.jpg" />
+          <source srcset="/img/banners/loja-d.webp" type="image/webp" />
+          <img src="/img/banners/loja-d.jpg" alt="A loja abre em breve: livro, adesivos, palheta, pôster, livreto das bandas e marca-página. Ver o que vai ter" width="1600" height="640" fetchpriority="high" decoding="async" />
+        </picture>
+      </a>
+      <a class="hc-slide hc-banner" data-tema="play" href="#playlist" onclick="return showPage('playlist')" role="group" aria-roledescription="banner" aria-label="2 de 3: Leia ouvindo: a trilha sonora do livro, do porão de Washington ao Hangar 110. Ouvir a playlist" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 820px)" srcset="/img/banners/play-m.webp" type="image/webp" />
+          <source media="(max-width: 820px)" srcset="/img/banners/play-m.jpg" />
+          <source srcset="/img/banners/play-d.webp" type="image/webp" />
+          <img src="/img/banners/play-d.jpg" alt="Leia ouvindo: a trilha sonora do livro, do porão de Washington ao Hangar 110. Ouvir a playlist" width="1600" height="640" loading="lazy" decoding="async" />
+        </picture>
+      </a>
+      <a class="hc-slide hc-banner" data-tema="obg" href="#agradecimentos" onclick="return showPage('agradecimentos')" role="group" aria-roledescription="banner" aria-label="3 de 3: Obrigado por fazer isso existir: campanha 115% financiada. Ver os agradecimentos" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 820px)" srcset="/img/banners/obg-m.webp" type="image/webp" />
+          <source media="(max-width: 820px)" srcset="/img/banners/obg-m.jpg" />
+          <source srcset="/img/banners/obg-d.webp" type="image/webp" />
+          <img src="/img/banners/obg-d.jpg" alt="Obrigado por fazer isso existir: campanha 115% financiada. Ver os agradecimentos" width="1600" height="640" loading="lazy" decoding="async" />
+        </picture>
+      </a>
     </div>
 
     <div class="hc-ctrl">
@@ -1219,7 +1188,6 @@
       <button class="hc-dot" type="button" data-hc-go="1" aria-label="Ver banner 2: Playlist"><i></i></button>
       <button class="hc-dot" type="button" data-hc-go="2" aria-label="Ver banner 3: Agradecimento"><i></i></button>
       <button class="hc-arrow" type="button" data-hc="next" aria-label="Próximo banner">›</button>
-      <span class="hc-label" aria-live="polite">Loja</span>
     </div>
   </section>
 
@@ -2414,6 +2382,7 @@ function showPage(id) {
       s.classList.toggle('is-active', on);
       if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
       s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+      if (s.tagName === 'A') s.tabIndex = on ? 0 : -1;
     });
     dots.forEach(function (d, k) {
       d.classList.remove('is-active');
