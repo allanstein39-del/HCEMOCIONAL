@@ -606,11 +606,12 @@
 
     /* ===== LOJA: imagem em cada item ===== */
     .loja-foto {
-      position: relative; aspect-ratio: 4 / 3; margin: -28px -28px 22px; overflow: hidden;
-      background: #161616; border-bottom: 2px solid var(--acid);
+      position: relative; aspect-ratio: 1 / 1; margin: -28px -28px 22px; overflow: hidden;
+      background: #f2f1ee; border-bottom: 2px solid var(--acid);
       display: flex; align-items: center; justify-content: center;
     }
-    .loja-foto > img.cover { width: 100%; height: 100%; object-fit: cover; }
+    .loja-foto > img.cover, .loja-foto picture img.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .loja-foto picture { display: block; width: 100%; height: 100%; }
     .loja-foto .legenda {
       position: absolute; left: 10px; bottom: 8px; z-index: 5;
       font-family: var(--font-mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
@@ -2242,42 +2243,42 @@
       <p style="font-size:15px;opacity:.6;max-width:620px;margin-bottom:40px;font-family:var(--font-mono);letter-spacing:.02em">Os mesmos brindes das recompensas do Catarse. Preços e estoque saem quando a loja abrir.</p>
       <div class="catarse-grid loja-grid">
         <div class="product-card featured">
-          <div class="loja-foto"><picture><source srcset="/img/catarse-livro-aberto.webp" type="image/webp" /><img class="cover" src="/img/catarse-livro-aberto.jpg" alt="O livro aberto, capa e contracapa" width="720" height="402" loading="lazy" decoding="async" /></picture><span class="legenda">Foto do Catarse</span></div>
+          <div class="loja-foto"><picture><source srcset="/img/loja-livro.webp" type="image/webp" /><img class="cover" src="/img/loja-livro.jpg" alt="O livro A História do Hardcore Emocional, capa dura com a lombada verde" width="800" height="800" loading="lazy" decoding="async" /></picture></div>
           <span class="loja-num">#01</span>
           <h3>O livro</h3>
           <p class="loja-desc">A História do Hardcore Emocional. 296 páginas, 16×23 cm, miolo P&amp;B, 13 capítulos com arte em colagem punk zine.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
-          <div class="loja-foto" aria-hidden="true"><span class="ad ad-1"><img src="/logo-dark-bg.webp" alt="" loading="lazy" /></span><span class="ad ad-2">Mãe, não é só uma fase</span><span class="ad ad-3 mao">emo pra sempre ♥</span><span class="legenda">Ilustração · foto em breve</span></div>
+          <div class="loja-foto"><picture><source srcset="/img/loja-adesivos.webp" type="image/webp" /><img class="cover" src="/img/loja-adesivos.jpg" alt="Cartela com 13 adesivos da campanha: Hardcore Emocional, No one sings alone, Sentir é posição, Scream it back, 40 anos de fase e outros" width="800" height="800" loading="lazy" decoding="async" /></picture></div>
           <span class="loja-num">#02</span>
           <h3>Adesivos exclusivos</h3>
           <p class="loja-desc">Cartela com a arte da campanha, pra colar no case da guitarra, no caderno ou na mochila.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
-          <div class="loja-foto" aria-hidden="true"><span class="palheta"><svg viewBox="0 0 100 104"><path d="M50 4C80 4 96 16 96 36C96 62 66 90 50 100C34 90 4 62 4 36C4 16 20 4 50 4Z" fill="#dcee40"/><text x="50" y="52" text-anchor="middle" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="34" fill="#0b0b0b">HC</text><text x="50" y="68" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" letter-spacing="1" fill="#0b0b0b">EMOCIONAL</text></svg></span><span class="legenda">Ilustração · foto em breve</span></div>
+          <div class="loja-foto"><picture><source srcset="/img/loja-palheta.webp" type="image/webp" /><img class="cover" src="/img/loja-palheta.jpg" alt="Palheta verde-limão, frente Soft heart loud guitar e verso com o logo Hardcore Emocional" width="800" height="800" loading="lazy" decoding="async" /></picture></div>
           <span class="loja-num">#03</span>
           <h3>Palheta personalizada</h3>
           <p class="loja-desc">Pra tocar aquele riff de 2005 que você nunca esqueceu.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
-          <div class="loja-foto" aria-hidden="true"><span class="poster"><span class="fita"></span><img src="/img/catarse-palco.webp" alt="" loading="lazy" /></span><span class="legenda">Ilustração · foto em breve</span></div>
+          <div class="loja-foto"><picture><source srcset="/img/loja-poster.webp" type="image/webp" /><img class="cover" src="/img/loja-poster.jpg" alt="Pôster com foto de show em preto e branco e adesivos Sobrevivemos, DIY or die e Support your local scene" width="800" height="800" loading="lazy" decoding="async" /></picture></div>
           <span class="loja-num">#04</span>
           <h3>Pôster exclusivo</h3>
           <p class="loja-desc">Arte da campanha pra colar na parede do quarto, como manda a tradição.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
-          <div class="loja-foto" aria-hidden="true"><span class="livreto"><b>As bandas</b>CPM 22 · Hateen · Fresno<br>NX Zero · Forfun · Dead Fish<br>Street Bulldogs · Emoponto<br>Garage Fuzz · Dance of Days<br>Gloria · Personal Choice</span><span class="legenda">Ilustração · foto em breve</span></div>
+          <div class="loja-foto"><picture><source srcset="/img/loja-livreto.webp" type="image/webp" /><img class="cover" src="/img/loja-livreto.jpg" alt="Livreto A trilha do livro, capa preta com arame farpado e título em verde-limão" width="800" height="800" loading="lazy" decoding="async" /></picture></div>
           <span class="loja-num">#05</span>
           <h3>Livreto das bandas</h3>
           <p class="loja-desc">As bandas que aparecem no livro reunidas num livreto impresso, pra guardar junto da coleção de CDs.</p>
           <span class="btn loja-soon" aria-disabled="true">Em breve</span>
         </div>
         <div class="product-card">
-          <div class="loja-foto" aria-hidden="true"><span class="marca"><span>Hardcore Emocional</span></span><span class="legenda">Ilustração · foto em breve</span></div>
+          <div class="loja-foto"><picture><source srcset="/img/loja-marca.webp" type="image/webp" /><img class="cover" src="/img/loja-marca.jpg" alt="Marca-página Mixtape #1: Emotional Hardcore Essentials, frente e verso com QR code da trilha do livro" width="800" height="800" loading="lazy" decoding="async" /></picture></div>
           <span class="loja-num">#06</span>
           <h3>Marca-página</h3>
           <p class="loja-desc">Pra não perder onde parou entre Washington e o Hangar 110.</p>
